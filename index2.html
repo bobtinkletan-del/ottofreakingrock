@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>5 Matcher Game</title>
+<style>
+    body {
+        background-color: #0f2f0f;
+        color: #00ff88;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+    }
+    button {
+        background-color: #00aa55;
+        border: none;
+        padding: 15px 30px;
+        font-size: 18px;
+        color: white;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+    select {
+        padding: 10px;
+        font-size: 16px;
+    }
+    #number {
+        font-size: 40px;
+        margin-top: 30px;
+    }
+    #burger {
+        margin-top: 30px;
+        width: 200px;
+        display: none;
+        image-rendering: pixelated;
+    }
+</style>
+</head>
+<body>
+
+<h1>5 MATCHER GAME</h1>
+
+<label>Select Difficulty:</label>
+<select id="difficulty">
+    <option value="5">Level 1 (5) - 16.67%</option>
+    <option value="55">Level 2 (55) - 1.79%</option>
+    <option value="555">Level 3 (555) - 0.18%</option>
+    <option value="5555">Level 4 (5555) - 0.018%</option>
+    <option value="55555">Level 5 (55555) - 0.0018%</option>
+</select>
+
+<br>
+
+<button id="generateBtn" onclick="generate()">Generate Number</button>
+
+<br>
+
+<button id="continueBtn" onclick="resetGame()" style="display:none;">
+    Continue (break the curse)
+</button>
+
+<div id="number">---</div>
+<div id="result"></div>
+
+<img id="burger" src="https://imgs.search.brave.com/LX9L0JKZDQgY10IROetwEld-i9hibU7lOvbtoZgjTjY/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy80/LzQzL0J1cmdlcl9L/aW5nX1F1YWRfU3Rh/Y2tlcl9jaGVlc2Vi/dXJnZXIuanBn">
+
+<script>
+let locked = false;
+
+function generate() {
+    if (locked) return;
+
+    const target = document.getElementById("difficulty").value;
+    const max = parseInt(target);
+
+    const rand = Math.floor(Math.random() * (max + 1));
+
+    document.getElementById("number").innerText = rand;
+
+    if (rand == target) {
+        document.getElementById("result").innerText = "YOU WIN!!!!!!!!!!!!";
+        locked = true;
+
+        document.getElementById("generateBtn").disabled = true;
+        document.getElementById("continueBtn").style.display = "inline-block";
+
+        // SHOW BURGER
+        document.getElementById("burger").style.display = "block";
+    } else {
+        document.getElementById("result").innerText = "nope lol";
+    }
+}
+
+function resetGame() {
+    locked = false;
+
+    document.getElementById("result").innerText = "";
+    document.getElementById("number").innerText = "---";
+
+    document.getElementById("generateBtn").disabled = false;
+    document.getElementById("continueBtn").style.display = "none";
+
+    // HIDE BURGER AGAIN
+    document.getElementById("burger").style.display = "none";
+}
+</script>
+
+</body>
+</html>
